@@ -1,0 +1,22 @@
+{
+  "name": "cinema",
+  "label": "电影感",
+  "bg": "0B0B0C",
+  "speaker_side": "right",
+  "fonts": [
+    "Noto Serif SC",
+    "Noto Sans SC"
+  ],
+  "sfx": {
+    "whoosh": 0.3,
+    "impact": 0.4,
+    "ding": 0.3,
+    "pop": 0.3,
+    "tick": 0.28,
+    "strike": 0.3,
+    "type": 0.22,
+    "del": 0.2,
+    "sub": 0.45, "click": 0.7, "clickup": 0.55, "success": 0.45
+  },
+  "grain": 0.08
+}

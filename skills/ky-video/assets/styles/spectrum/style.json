@@ -1,0 +1,22 @@
+{
+  "name": "spectrum",
+  "label": "元素光谱",
+  "bg": "08080A",
+  "speaker_side": "right",
+  "fonts": [
+    "Noto Sans SC",
+    "JetBrains Mono"
+  ],
+  "sfx": {
+    "whoosh": 0.3,
+    "impact": 0.45,
+    "ding": 0.35,
+    "pop": 0.35,
+    "tick": 0.35,
+    "strike": 0.35,
+    "type": 0.28,
+    "del": 0.22,
+    "sub": 0.55, "click": 0.7, "clickup": 0.55, "success": 0.45
+  },
+  "grain": 0.07
+}

@@ -1,0 +1,22 @@
+{
+  "name": "tech",
+  "label": "深色科技",
+  "bg": "07090F",
+  "speaker_side": "right",
+  "fonts": [
+    "Noto Sans SC",
+    "JetBrains Mono"
+  ],
+  "sfx": {
+    "whoosh": 0.45,
+    "impact": 0.6,
+    "ding": 0.45,
+    "pop": 0.5,
+    "tick": 0.5,
+    "strike": 0.5,
+    "type": 0.45,
+    "del": 0.35,
+    "sub": 0.6, "click": 0.7, "clickup": 0.55, "success": 0.45
+  },
+  "grain": 0.05
+}

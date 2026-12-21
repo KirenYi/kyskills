@@ -1,0 +1,21 @@
+{
+  "name": "poster",
+  "label": "大字报快节奏",
+  "bg": "FFE14D",
+  "speaker_side": "right",
+  "fonts": [
+    "Noto Sans SC"
+  ],
+  "sfx": {
+    "whoosh": 0.6,
+    "impact": 0.85,
+    "ding": 0.45,
+    "pop": 0.6,
+    "tick": 0.5,
+    "strike": 0.6,
+    "type": 0.35,
+    "del": 0.3,
+    "sub": 0.7, "click": 0.7, "clickup": 0.55, "success": 0.45
+  },
+  "grain": 0.04
+}

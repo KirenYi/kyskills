@@ -46,4 +46,17 @@ tt = t(0.035); save('type', lp(rng.normal(size=tt.size), 0.5) * np.exp(-tt * 250
 # sub: low weight under a full-screen card (46 Hz + octave, slow decay); felt more than heard
 tt = t(1.0); x = (np.sin(2 * np.pi * 46 * tt) + 0.4 * np.sin(2 * np.pi * 92 * tt)) * np.exp(-tt * 3.2) * np.minimum(1, tt / 0.008)
 save('sub', x, 0.7)
+def hp(x, a):  # one-pole highpass
+    y = np.zeros_like(x); acc = 0; px = 0
+    for i, v in enumerate(x): acc = a * (acc + v - px); px = v; y[i] = acc
+    return y
+# click / clickup: mouse press and release, played 4 frames apart (see engine/demo.tsx clickSfx)
+tt = t(0.045)
+save('click', hp(rng.normal(size=tt.size), 0.6) * np.exp(-tt * 900) + (0.5 * np.sin(2 * np.pi * 3100 * tt) * np.exp(-tt * 160) + 0.35 * np.sin(2 * np.pi * 1450 * tt) * np.exp(-tt * 90)), 0.55)
+tt = t(0.035)
+save('clickup', 0.6 * hp(rng.normal(size=tt.size), 0.7) * np.exp(-tt * 1200) + 0.4 * np.sin(2 * np.pi * 2300 * tt) * np.exp(-tt * 220), 0.32)
+# success: two soft notes (C6 then G6), for "loading -> done"
+tt = t(0.5); a = np.sin(2 * np.pi * 1046.5 * tt) * np.exp(-tt * 9); d = int(sr * 0.085)
+b = np.concatenate([np.zeros(d), (np.sin(2 * np.pi * 1568 * tt) * np.exp(-tt * 7))[:-d]])
+save('success', (a + b) * np.minimum(1, tt / 0.004), 0.4)
 print('音效已生成：', OUT)

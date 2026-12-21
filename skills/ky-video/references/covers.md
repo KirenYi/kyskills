@@ -1,11 +1,23 @@
 # 封面版式
 
-两套版式，在 `src/video/covers.tsx` 里都已注册，用哪套就把对应 id 写进 `project.json` 的 `covers`。
+四套版式，在 `src/video/covers.tsx` 里都已注册，用哪套就把对应 id 写进 `project.json` 的 `covers`。
 
 | 版式 | Still id | 照片 | 气质 |
 |---|---|---|---|
 | suspense（风格包自带） | `cover-169 / cover-43 / cover-34` | 正片截帧（`frames`） | 跟视频风格一致，划掉的常识 + 问号框 |
 | bigtext（通用，`src/engine/BigTextCover.tsx`） | `bigtext-34 / bigtext-916 / bigtext-43 / bigtext-169` | 专门拍的封面照最好，截帧也能用 | 真人大头 + 上下粗描边大字，主页排在一起有系列感 |
+| showcase 成果展示（通用，`src/engine/PhotoCovers.tsx`） | `showcase-169 / 43 / 34 / 916`，中英加 `-en` | 抠像 PNG + 成果截图 | 浅底，标题最大，成果摆在人身后，像一张作品介绍 |
+| number 数字冲击（通用，同一文件） | `number-169 / 43 / 34 / 916`，中英加 `-en` | 抠像 PNG + 成果截图 | 深底，一个巨大的数字或时间，对比强 |
+
+示例图（虚构内容、插画占位人像）：`assets/covers/showcase.jpg`、`assets/covers/number.jpg`。
+
+## 怎么选
+
+- 这期做出了一个看得见的东西（工具、网站、作品），想让人记住「它是什么」→ **showcase**。
+- 内容里有一个反常识或有冲击力的数字、时间、金额，说出来就让人想点 → **number**。数字必须是真的，片子里讲得到。
+- 讲观点、没有成果可展示 → suspense 或 bigtext。
+- 成果展示和数字冲击也留悬念：封面说「做出了什么」「数字是多少」，「怎么做到的」留给正片。
+- 拿不准：同一套人像和文案，showcase 和 number 各出一张 3:4 给用户比。
 
 ## 大字封面写法
 
@@ -16,6 +28,32 @@
 - 只抛问题，不说答案（例：上「十个方案」/ 副「AI几秒就能给你」/ 下「你选哪个」）。
 - 照片：脸放在中间三分之一，头顶和胸口要留空。截图偏了用 `focus: [x, y]`（0–1）调整裁切中心。
 - `tag` 可选的小角标（比如期数、系列名），默认不加；不默认写「由 AI 制作」。
+
+## 成果展示和数字冲击的写法
+
+在 `src/video/covers.tsx` 改 `show` / `num` / `person` / `shot`。文字里用 `*星号*` 标出要变强调色的部分。
+
+```tsx
+const person = {file: 'person.png', w: 1920, h: 1080, headX: 1095, headTop: 210};  // 抠像原图的宽高、头部中心 x、头发最高点 y
+const shot = {file: 'shot.png', label: '演示数据'};                                  // 横向截图；label 可省
+const show = {lines: ['*一个周末*做完', '个人读书'], title: '*AI*整理助手', en: ['*AI* Reading Notes', 'for Busy Readers', 'Built in a Weekend'], person, shot};
+const num = {lead: '每天早上', num: '7:00', punch: '笔记自己理好', en: 'Notes sort themselves.', person, shot};  // 单位写 unit: '小时'
+```
+
+- 图片都放 `public/`。人像是透明底 PNG，人物下边缘要到图片底边，不要悬空；抠像用任何自己信得过的工具，抠完放大检查头发和肩膀。
+- 不写 `person` / `shot` 时画占位图，只用来看版式，**发布前必须换掉**。
+- `lines` 最多 2 行，每行 7 个字以内；`title` 6 个字左右；`num` 5 个字符以内最有冲击力。太长会自动缩小，不换行。
+- 截图里的数据不是真的就写 `label: '演示数据'`；是真的，先把店名、客户、金额这些隐私换掉。
+- 个别人像偏大偏小或偏左偏右，用 `person.scale`（1 为默认）和 `person.dx` 微调；`accent` 换强调色。
+- 渲染：把 id 写进 `project.json` 的 `covers`，再跑 `publish.py <项目> --covers-only`。
+
+### 选人像
+
+1. 脸略微侧一点，表情自然，像正在说话或思考；带上脖子和肩膀。
+2. 不用正面大头加粗白边，看起来像贴纸。
+3. 不瘦脸、不重画五官、不用 AI 重新生成人物，只抠像，最多调亮度。
+4. 闭眼、嘴型夸张、手挡脸、头顶被切掉的不要。
+5. **先挑 3–4 张不同的，都放进同一个版式里渲染出来给用户选**，不要只发原图，也不要自己替用户定。
 
 ## 尺寸
 

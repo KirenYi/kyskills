@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Download the open-source fonts used by ky-brand and ky-video (Noto Serif SC, Noto Sans SC).
+"""Download the open-source fonts used by ky-brand and ky-video (Noto Serif SC, Noto Sans SC, JetBrains Mono).
 
 The fonts are not bundled with the skills, to keep the repository small. They are saved once
 to ~/.config/kyskills/fonts/ and shared by both skills. About 40 MB in total.
@@ -8,7 +8,7 @@ Usage:
     python3 fetch_fonts.py           # download if missing
     python3 fetch_fonts.py --check   # exit 0 if present, 1 if missing
 
-License: both fonts are under the SIL Open Font License 1.1 (saved next to them as OFL.txt).
+License: all fonts are under the SIL Open Font License 1.1 (saved next to them as OFL.txt).
 
 Copyright (c) 2026 Kiren Yi (KY). All rights reserved. See kyskills LICENSE. · KYFONTS-fetch-2611
 """
@@ -26,6 +26,9 @@ FILES = {
     "NotoSerifSC.ttf": f"{BASE}/notoserifsc/NotoSerifSC%5Bwght%5D.ttf",
     "NotoSansSC.ttf": f"{BASE}/notosanssc/NotoSansSC%5Bwght%5D.ttf",
     "OFL.txt": f"{BASE}/notoserifsc/OFL.txt",
+    # code / label font for the tech and spectrum styles (SIL OFL 1.1)
+    "JetBrainsMono.ttf": f"{BASE}/jetbrainsmono/JetBrainsMono%5Bwght%5D.ttf",
+    "OFL-JetBrainsMono.txt": f"{BASE}/jetbrainsmono/OFL.txt",
 }
 
 

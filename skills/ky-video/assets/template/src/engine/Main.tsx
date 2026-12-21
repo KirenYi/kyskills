@@ -12,6 +12,18 @@ import {Grain, jitter} from './fx';
 
 // optional per-style settings (style.json): grain = film-grain opacity over the whole frame (0 = off)
 const GRAIN: number = (St as unknown as {GRAIN?: number}).GRAIN ?? 0;
+// optional style hooks (a style package may export any of these; magazine exports none):
+//   frameStyle(g, layout) -> extra CSS for the speaker box (border, tilt, glow)
+//   FrameDeco  -> drawn on top of the speaker box (tape, REC label, caption strip)
+//   Backdrop   -> drawn over the background colour, under everything (grid, dots, paper)
+//   Overlay    -> drawn over everything except captions (letterbox bars)
+type Hooks = {
+  frameStyle?: (g: Geo, layout: string) => React.CSSProperties;
+  FrameDeco?: React.FC<{g: Geo; layout: string}>;
+  Backdrop?: React.FC;
+  Overlay?: React.FC;
+};
+const HK = St as unknown as Hooks;
 // SFX aliases: 'del' = the type sound pitched up
 const SFX_FILE: Record<string, string> = {del: 'type'};
 const SFX_RATE: Record<string, number> = {del: 1.35};
@@ -38,11 +50,12 @@ const VideoLayer: React.FC<{over: boolean}> = ({over}) => {
     const p = interpolate(f, [cur.start, cur.start + 12], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: St.ease});
     g = mix(geo(prev), g, p);
   }
-  return (
-    <div style={{position: 'absolute', left: g.x, top: g.y, width: g.w, height: g.h, overflow: 'hidden', borderRadius: g.r, opacity: g.o, boxShadow: g.r > 1 ? '0 12px 40px rgba(0,0,0,0.18)' : 'none'}}>
+  const box = (
+    <div style={{position: 'absolute', left: g.x, top: g.y, width: g.w, height: g.h, overflow: 'hidden', borderRadius: g.r, opacity: g.o, boxShadow: g.r > 1 ? '0 12px 40px rgba(0,0,0,0.18)' : 'none', ...HK.frameStyle?.(g, cur.layout)}}>
       <OffthreadVideo src={staticFile('cut.mp4')} style={{position: 'absolute', left: g.L - g.x, top: g.T - g.y, width: 1920 * g.S, height: 1080 * g.S}} />
     </div>
   );
+  return HK.FrameDeco ? <>{box}<HK.FrameDeco g={g} layout={cur.layout} /></> : box;
 };
 
 const Captions: React.FC = () => {
@@ -61,11 +74,14 @@ const SFX: React.FC = () => {
   });
   return (
     <>
-      {items.map(([from, type], i) => (
-        <Sequence key={i} from={from} durationInFrames={45} layout="none">
-          <Audio src={staticFile(`sfx_${SFX_FILE[type] ?? type}.wav`)} volume={St.SFX_VOL[type] ?? 0.5} playbackRate={(SFX_RATE[type] ?? 1) * (NO_JITTER.has(type) ? 1 : jitter(i))} />
-        </Sequence>
-      ))}
+      {items.map(([from, raw], i) => {
+        // 'tick+3'：同一个音效，第 3 个比第 0 个高约 27%（一串相同动作逐个升调）
+        const m = /^(\w+)\+(\d+)$/.exec(raw), type = m ? m[1] : raw, step = m ? Number(m[2]) : -1;
+        const rate = (SFX_RATE[type] ?? 1) * (step >= 0 ? 1 + step * 0.09 : NO_JITTER.has(type) ? 1 : jitter(i));
+        return <Sequence key={i} from={from} durationInFrames={45} layout="none">
+          <Audio src={staticFile(`sfx_${SFX_FILE[type] ?? type}.wav`)} volume={St.SFX_VOL[type] ?? 0.5} playbackRate={rate} />
+        </Sequence>;
+      })}
     </>
   );
 };
@@ -88,6 +104,7 @@ const Hook: React.FC<{v: number}> = ({v}) => {
 
 export const Main: React.FC<{hook?: number}> = ({hook}) => (
   <AbsoluteFill style={{background: St.bg}}>
+    {HK.Backdrop && <HK.Backdrop />}
     <VideoLayer over={false} />
     {VIS.map(([a, b, render]) => {
       const {from, ...p} = propsFor(a, b);
@@ -99,6 +116,7 @@ export const Main: React.FC<{hook?: number}> = ({hook}) => (
     })}
     <Hook v={hook ?? HOOK?.defaultVariant ?? 0} />
     <VideoLayer over />
+    {HK.Overlay && <HK.Overlay />}
     {GRAIN > 0 && <Grain opacity={GRAIN} />}
     <Captions />
     <SFX />

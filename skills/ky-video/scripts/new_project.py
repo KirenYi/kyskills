@@ -44,16 +44,20 @@ def main() -> int:
     if (dest / "src" / "style" / "fonts").is_dir():
         shutil.move(str(dest / "src" / "style" / "fonts"), str(dest / "public" / "fonts"))
         shared = Path.home() / ".config" / "kyskills" / "fonts"
-        for ttf in ("NotoSerifSC.ttf", "NotoSansSC.ttf"):
+        # style.json "fonts" lists the families the style uses; each maps to one file fetched by fetch_fonts.py
+        files = {"Noto Serif SC": "NotoSerifSC.ttf", "Noto Sans SC": "NotoSansSC.ttf", "JetBrains Mono": "JetBrainsMono.ttf"}
+        fams = json.loads((style / "style.json").read_text(encoding="utf-8")).get("fonts", ["Noto Serif SC", "Noto Sans SC"])
+        for ttf in [files[x] for x in fams if x in files]:
             if not (shared / ttf).is_file():
                 sys.exit("FONTS_MISSING: 还没有下载字体（约 40 MB，开源可商用）。先征得用户同意，再运行 "
                          f"python3 {Path(__file__).with_name('fetch_fonts.py')}，然后重新建项目。")
             shutil.copy2(shared / ttf, dest / "public" / "fonts" / ttf)
-    # the style-independent big-text cover (src/engine/BigTextCover.tsx) needs Noto Sans SC in every project
-    sans = Path.home() / ".config" / "kyskills" / "fonts" / "NotoSansSC.ttf"
-    if not (dest / "public" / "fonts" / "NotoSansSC.ttf").is_file() and sans.is_file():
-        (dest / "public" / "fonts").mkdir(parents=True, exist_ok=True)
-        shutil.copy2(sans, dest / "public" / "fonts" / "NotoSansSC.ttf")
+    # the style-independent covers (BigTextCover.tsx, PhotoCovers.tsx) need these two in every project
+    for ttf in ("NotoSansSC.ttf", "NotoSerifSC.ttf"):
+        src, dst = Path.home() / ".config" / "kyskills" / "fonts" / ttf, dest / "public" / "fonts" / ttf
+        if not dst.is_file() and src.is_file():
+            dst.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(src, dst)
     if a.example:
         ex = ASSETS / "examples" / a.example
         shutil.copytree(ex, dest, dirs_exist_ok=True)

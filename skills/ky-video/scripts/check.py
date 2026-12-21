@@ -1,11 +1,14 @@
 """QA before showing the user anything.
 
-python3 check.py <project> [--sync] [--words]     (default: both)
+python3 check.py <project> [--sync] [--words] [--repeats]     (default: all three)
 
 --sync   lip sync: on the 5 longest pieces, cut frames must match mezz frames at offset 0 (pixel diff) and
          cut audio must match mezz.wav at zero lag. Pass = within 1 frame.
 --words  re-transcribe public/cut.mp4 with whisper and diff against the captions:
          missing chars = clipped word at a cut; extra chars = leftover stutter / unwanted word.
+         Blind to back-to-back repeats: whisper merges them on a long file. That is what --repeats is for.
+--repeats  hear every stretch of speech alone and again in 30 s windows (repeats.py), list repeated phrases,
+         stutters, broken-off restarts and abnormally slow stretches. About 1.7x the video length on a laptop CPU.
 
 Copyright (c) 2026 Kiren Yi (KY). All rights reserved. See kyskills LICENSE. · KYVIDEO-engine-2611
 """
@@ -15,6 +18,7 @@ import argparse
 import difflib
 import json
 import subprocess
+import sys
 import tempfile
 from pathlib import Path
 
@@ -115,20 +119,28 @@ def word_check(p: Path) -> bool:
     return issues == 0
 
 
+def repeat_check(p: Path) -> bool:
+    sys.stdout.flush()   # keep the order right when the output goes to a file
+    return subprocess.run([sys.executable, str(Path(__file__).with_name("repeats.py")), str(p)]).returncode == 0
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("project", nargs="?")
     ap.add_argument("--sync", action="store_true")
     ap.add_argument("--words", action="store_true")
+    ap.add_argument("--repeats", action="store_true")
     a = ap.parse_args()
     p = project_root(a.project)
     cfg = load(p, "project.json")
-    both = not (a.sync or a.words)
+    every = not (a.sync or a.words or a.repeats)
     ok = True
-    if a.sync or both:
+    if a.sync or every:
         ok &= sync(p, cfg)
-    if a.words or both:
+    if a.words or every:
         ok &= word_check(p)
+    if a.repeats or every:
+        ok &= repeat_check(p)
     print("QA 通过" if ok else "QA 有问题，先修再给用户看")
     return 0 if ok else 1
 
