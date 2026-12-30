@@ -25,6 +25,20 @@
 
 ---
 
+## 2026-12-30 — Claude Code — 新增 ky-iterate 0.1.0（早期版本）
+
+- **操作者**：Claude Code
+- **目标**：公开 `ky-iterate`：让项目、文件或 Skill 一轮轮变好，变好才留
+- **已完成**：
+  - 新增 `skills/ky-iterate/`：SKILL.md、可复制提示词、持续进化说明（含第一次接入的步骤和模板）、检查脚本、中英文介绍页
+  - `check_evolve.py` 必须写 `--root`，避免把用户记录放进安装目录、更新时被清掉；够条件要求有一条带这次毛病、能重做的看得见的题，和另一条没考过的留出题
+  - LICENSE 加 2.7：只有 `可复制提示词.md` 这一个文件可以转发，第 4 节相应加半句例外，其他条款没动；THIRD_PARTY_NOTICES 加致谢
+  - 新增 ky-iterate 使用反馈模板；README 五种语言各加一行；AGENTS 已发布清单；仓库 VERSION 0.13.0
+- **改动路径**：`skills/ky-iterate/`、`.github/ISSUE_TEMPLATE/ky-iterate_feedback.yml`、`README*.md`、`AGENTS.md`、`LICENSE`、`THIRD_PARTY_NOTICES.md`、`VERSION`、`docs/PROGRESS.md`
+- **验证**：在空的用户目录里用 `install.sh ky-iterate` 装通（git 和压缩包两种方式）；按说明里的模板接入一个虚构 Skill，检查脚本结果正确；用虚构记录测了够条件、不够、记录有错、退回等情况；没参与编写的 Agent 复核过一遍，并用虚构小例子走通换代和退回；反馈模板能解析；两张流程图能渲染
+- **未完成 / 下一步**：真实项目、装成 Skill 后完整跑一遍、其他工具、Windows、真实使用里的换代都没测
+- **风险或注意**：同一个虚构小项目各跑一次：不用 98 分、约 2 分钟；改规则前 83 分、约 6 分钟；改规则后 98 分、约 9 分钟。毛病明确的小项目，直接让 AI 修更划算。改规则前那次试跑有越界写删，介绍页已如实写明
+
 ## 2026-11-27 — Claude Code — ky-video 0.2.3 → 0.3.0：动效库 + magazine 组件升级 + 镜头手法清单
 
 - **操作者**：Claude Code

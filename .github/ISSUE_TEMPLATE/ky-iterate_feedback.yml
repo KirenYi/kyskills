@@ -1,0 +1,49 @@
+name: ky-iterate feedback / ky-iterate 使用反馈
+description: How it went when you used ky-iterate / 你用 ky-iterate 的真实情况
+title: "[ky-iterate] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **这里是公开页面。不要贴密钥、密码、客户资料和公司文件。** 写个大概就行，用中文或英文都可以。
+
+        **This page is public. Don't paste keys, passwords, client information or company files.** A rough description is enough, in Chinese or English.
+  - type: input
+    id: where
+    attributes:
+      label: Where you used it / 用在哪
+      placeholder: 一个活动报名网页 / an event sign-up page
+    validations:
+      required: true
+  - type: input
+    id: goal
+    attributes:
+      label: What you wanted to improve / 想改好什么
+      placeholder: 让第一次来的人看懂怎么报名 / make sign-up clear to first-time visitors
+    validations:
+      required: true
+  - type: dropdown
+    id: outcome
+    attributes:
+      label: Kept or rolled back / 留了还是退了
+      options:
+        - Kept / 留了
+        - Partly kept / 留了一部分
+        - Rolled back / 退了
+        - Didn't finish / 没跑完
+    validations:
+      required: true
+  - type: textarea
+    id: friction
+    attributes:
+      label: What felt awkward / 哪里不顺
+      description: Slow, unclear, wrong, overstepped… Write "none" if nothing. / 慢、看不懂、改错、越界……没有就写「无」。
+    validations:
+      required: true
+  - type: input
+    id: tool
+    attributes:
+      label: Which tool / 什么工具
+      placeholder: Claude Code on macOS
+    validations:
+      required: true
