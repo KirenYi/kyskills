@@ -23,7 +23,6 @@ Commands are the same in every language. Each skill replies in the language you 
 | [`/ky-mirror`](./skills/ky-mirror/) | Notice when a request is really a way around a harder problem, name what is being avoided, and take one small step toward it. |
 | [`/ky-learn`](./skills/ky-learn/) | An AI tutor that maps a field for you, asks before it explains, checks what you really understood, and picks up where you left off. |
 | [`/ky-council`](./skills/ky-council/) | Look at an important decision from a few key angles (such as value to the customer, how it could fail, whether it could be simpler), keep a decision record, and review the outcome later. |
-| [`/ky-iterate`](./skills/ky-iterate/) | Improve a project, a file or a skill round by round: agree on what "better" means first, have another AI check, keep only what got better, roll back the rest. You decide whether to switch. Early version. |
 
 ### Write and publish
 

@@ -23,7 +23,6 @@ Los comandos son los mismos en todos los idiomas. Cada skill responde en el idio
 | [`/ky-mirror`](./skills/ky-mirror/) | Detecta cuándo una petición es en realidad una forma de rodear un problema más difícil, nombra lo que se evita y propone un pequeño paso hacia ello. |
 | [`/ky-learn`](./skills/ky-learn/) | Un tutor con IA que traza el mapa de un campo, pregunta antes de explicar, comprueba lo que de verdad entendiste y retoma donde lo dejaste. |
 | [`/ky-council`](./skills/ky-council/) | Analiza una decisión importante desde varios ángulos clave (el valor para el cliente, cómo podría fallar, si podría ser más simple), guarda un registro y revisa el resultado más adelante. |
-| [`/ky-iterate`](./skills/ky-iterate/) | Mejora un proyecto, un archivo o una skill ronda a ronda: primero se acuerda qué significa «mejor», otra IA lo comprueba, se conserva solo lo que mejoró y lo demás se revierte. Tú decides si cambiar a la nueva versión. Versión temprana. |
 
 ### Escribir y publicar
 

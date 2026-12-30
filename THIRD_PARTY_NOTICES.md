@@ -20,13 +20,6 @@
 - `ky-learn` 借鉴学习科学中公开的通用研究结论（提取练习、间隔复习、先测后学、迁移、元认知校准），用自己的话重写。
 - `ky-mirror` 借鉴拖延的情绪调节研究（Tim Pychyl、Fuschia Sirois）、接纳承诺疗法（ACT）和 Kegan 与 Lahey 的「变革免疫」方法的通用思路，用自己的话重写。
 - `ky-follow` 借鉴「知识的诅咒」（Camerer、Loewenstein 与 Weber，1989；Elizabeth Newton 1990 的敲节奏实验）和写作教学中通用的读者分析方法，用自己的话重写。
-- `ky-iterate` 只吸收了下列项目的通用方法，文字和代码由 KY 自己写，没有复制原文、代码或素材，也不依赖它们：
-  - [karpathy/autoresearch](https://github.com/karpathy/autoresearch)，作者 Andrej Karpathy，MIT（README 写明，仓库里没有单独的许可文件）。
-  - [uditgoenka/autoresearch](https://github.com/uditgoenka/autoresearch)，作者 Udit Goenka，MIT。
-  - [leo-lilinxiao/codex-autoresearch](https://github.com/leo-lilinxiao/codex-autoresearch)，作者 LLLLLe（许可文件署名），MIT。
-  - [alchaincyf/darwin-skill](https://github.com/alchaincyf/darwin-skill)，作者 alchaincyf（花叔），MIT。
-  - [ralph-loop](https://github.com/anthropics/claude-plugins-official/tree/main/plugins/ralph-loop)，Anthropic 官方插件仓库，方法源自 Geoffrey Huntley，Apache-2.0。
-  - [self-improvement](https://github.com/pskoett/pskoett-ai-skills)，作者 Peter Skøtt Pedersen，MIT。
 
 ## 字体
 
